@@ -1,3 +1,10 @@
+<?php
+session_start();
+if (empty($_SESSION['admin'])) {
+    header('Location: admin.html');
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>

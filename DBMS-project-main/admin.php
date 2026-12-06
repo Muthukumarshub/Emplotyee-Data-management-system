@@ -1,4 +1,5 @@
 <?php
+session_start();
 $servername = "localhost";
 $username = "root";
 $password = "";
@@ -9,10 +10,14 @@ if ($conn->connect_error) {
 }
 $email = $_REQUEST['email'];
 $password = $_REQUEST['pass'];
-$stmt = "SELECT * FROM admin WHERE email = '$email' AND pass = '$password'";
-$result = mysqli_query($conn,$stmt);
+$stmt = $conn->prepare("SELECT * FROM admin WHERE email = ? AND pass = ?");
+$stmt->bind_param("ss", $email, $password);
+$stmt->execute();
+$result = $stmt->get_result();
 $num_row = mysqli_num_rows($result);
 if ($num_row==1) {
+    session_regenerate_id(true);
+    $_SESSION['admin'] = true;
     echo "<script>" . "window.location.href='../DBMS/admin-view.php'" . "</script>";
 }
 else {
